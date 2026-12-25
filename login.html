@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In · The Moon Devs Artist Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/dashboard.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo/moon-devs-logo.svg">
+</head>
+<body class="auth-page">
+  <div class="auth-card">
+    <div class="auth-brand">
+      <img src="assets/images/logo/moon-devs-logo.svg" alt="The Moon Devs logo">
+      <div>
+        <div class="brand-name" style="font-size:1.05rem;">The Moon Devs</div>
+        <div class="brand-sub">Artist Studio</div>
+      </div>
+    </div>
+
+    <h1 class="page-title" style="font-size:1.35rem;">Welcome back</h1>
+    <p class="text-secondary text-sm mt-1 mb-6">Sign in to manage releases, analytics, and royalties.</p>
+
+    
+    <form method="post" action="login.html" novalidate>
+      <input type="hidden" name="csrf_token" value="93ddf83229b4d0ea52415e3123c4ee93d3ae1b4c8f576e41d867233605f60d82">
+      <div class="form-group mb-4">
+        <label class="form-label" for="email">Email address</label>
+        <input class="form-control" type="email" id="email" name="email" placeholder="aura@themoondeves.com" value="aura@themoondeves.com" required>
+      </div>
+      <div class="form-group mb-4">
+        <label class="form-label" for="password">Password</label>
+        <input class="form-control" type="password" id="password" name="password" placeholder="Enter password" required>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;">
+        <i data-lucide="log-in"></i>
+        <span>Sign In</span>
+      </button>
+    </form>
+
+          <form method="post" action="login.html" class="mt-2">
+        <input type="hidden" name="csrf_token" value="93ddf83229b4d0ea52415e3123c4ee93d3ae1b4c8f576e41d867233605f60d82">
+        <input type="hidden" name="action" value="demo">
+        <button type="submit" class="btn btn-secondary" style="width:100%;">
+          <i data-lucide="sparkles"></i>
+          <span>Continue with Demo Account</span>
+        </button>
+      </form>
+      <div class="demo-credentials-box">
+        <div class="font-semibold text-primary">Live Preview Credentials</div>
+        <div class="mt-1">Email: <code style="color:var(--blue-secondary);">aura@themoondeves.com</code></div>
+        <div>Password: <code style="color:var(--blue-secondary);">demo1234</code></div>
+      </div>
+      </div>
+
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>lucide.createIcons();</script>
+</body>
+</html>

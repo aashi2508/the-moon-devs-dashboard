@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The Moon Devs – Artist Dashboard for managing music releases, streaming analytics, audience insights, and royalties.">
+  <title>Blue Horizon · The Moon Devs Artist Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/dashboard.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo/moon-devs-logo.svg">
+</head>
+<body>
+<div class="app-shell">
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+<aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+  <a href="dashboard.html" class="sidebar-brand">
+    <img src="assets/images/logo/moon-devs-logo.svg" alt="The Moon Devs logo">
+    <div>
+      <div class="brand-name">The Moon Devs</div>
+      <div class="brand-sub">Artist Studio</div>
+    </div>
+  </a>
+
+  <nav class="sidebar-nav">
+    <ul class="nav-list">
+      <li>
+        <a href="dashboard.html" class="nav-link ">
+          <i data-lucide="layout-grid"></i>
+          <span>Dashboard</span>
+        </a>
+      </li>
+      <li>
+        <a href="releases.html" class="nav-link active">
+          <i data-lucide="disc-3"></i>
+          <span>Releases</span>
+        </a>
+      </li>
+      <li>
+        <a href="analytics.html" class="nav-link ">
+          <i data-lucide="trending-up"></i>
+          <span>Analytics</span>
+        </a>
+      </li>
+      <li>
+        <a href="audience.html" class="nav-link ">
+          <i data-lucide="users"></i>
+          <span>Audience</span>
+        </a>
+      </li>
+      <li>
+        <a href="upcoming-releases.html" class="nav-link ">
+          <i data-lucide="calendar-clock"></i>
+          <span>Upcoming Drops</span>
+        </a>
+      </li>
+      <li>
+        <a href="earnings.html" class="nav-link ">
+          <i data-lucide="wallet"></i>
+          <span>Earnings</span>
+        </a>
+      </li>
+      <li>
+        <a href="settings.html" class="nav-link ">
+          <i data-lucide="settings"></i>
+          <span>Settings</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <div class="sidebar-footer">
+    <a href="profile.html" class="sidebar-artist">
+      <img src="assets/images/artists/aura-avatar.png" alt="Aura">
+      <div class="sidebar-artist-meta">
+        <div class="sidebar-artist-name">Aura</div>
+        <div class="sidebar-artist-role">Verified Artist</div>
+      </div>
+      <i data-lucide="chevron-right" class="sidebar-artist-chevron"></i>
+    </a>
+  </div>
+</aside>
+  <div class="main-area">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="btn-icon mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Open navigation menu">
+          <i data-lucide="menu"></i>
+        </button>
+        <form class="topbar-search" action="releases.html" method="get" role="search">
+          <i data-lucide="search"></i>
+          <input type="search" name="q" placeholder="Search tracks, genres, ISRC..." value="" aria-label="Search releases">
+        </form>
+      </div>
+
+      <div class="topbar-right">
+        <span class="mode-pill demo" title="Interactive live preview on Vercel.">
+          <span class="dot"></span>
+          <span class="mode-label">Live Preview</span>
+        </span>
+
+        <a href="notifications.html" class="btn-icon notif-trigger" aria-label="Notifications (3 unread)">
+          <i data-lucide="bell"></i>
+                      <span class="notif-dot"></span>
+                  </a>
+
+        <div class="dropdown" id="profileDropdown">
+          <button class="avatar-trigger" type="button" data-dropdown-toggle="profileDropdown" aria-expanded="false">
+            <img src="assets/images/artists/aura-avatar.png" alt="Aura">
+            <span>Aura</span>
+            <i data-lucide="chevron-down" style="width:14px;height:14px;color:var(--text-secondary);"></i>
+          </button>
+          <div class="dropdown-menu" role="menu">
+            <a href="profile.html" class="dropdown-item" role="menuitem">
+              <i data-lucide="user"></i>
+              <span>Artist Profile</span>
+            </a>
+            <a href="earnings.html" class="dropdown-item" role="menuitem">
+              <i data-lucide="wallet"></i>
+              <span>Earnings</span>
+            </a>
+            <a href="settings.html" class="dropdown-item" role="menuitem">
+              <i data-lucide="settings"></i>
+              <span>Settings</span>
+            </a>
+            <div class="dropdown-divider"></div>
+            <a href="login.html" class="dropdown-item danger" role="menuitem">
+              <i data-lucide="log-out"></i>
+              <span>Log out</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-content">
+      
+<div class="mb-4">
+  <a href="releases.html" class="text-soft text-sm inline-flex items-center gap-2">
+    ← Back to All Releases
+  </a>
+</div>
+
+<div class="card mb-6">
+  <div class="release-hero">
+    <img src="assets/images/albums/blue-horizon.png" alt="Blue Horizon" class="release-hero-art">
+    <div>
+      <div class="flex items-center gap-2 mb-2">
+        <span class="badge badge-success">Published</span>
+        <span class="badge badge-info badge-no-dot">Single</span>
+      </div>
+      <h1 class="page-title">Blue Horizon</h1>
+      <p class="page-subtitle">Aura · The Moon Devs Studio</p>
+      <p class="text-secondary text-sm mt-3" style="max-width:640px;">
+        Warm arpeggios and crisp percussion inspired by dawn over the Arabian Sea.      </p>
+
+      <div class="meta-chips">
+        <span class="meta-chip"><i data-lucide="calendar" style="width:14px;height:14px;"></i> Oct 29, 2026</span>
+        <span class="meta-chip"><i data-lucide="music" style="width:14px;height:14px;"></i> Downtempo</span>
+        <span class="meta-chip"><i data-lucide="clock" style="width:14px;height:14px;"></i> 03:26</span>
+        <span class="meta-chip"><i data-lucide="hash" style="width:14px;height:14px;"></i> INTMD2600103</span>
+      </div>
+
+      <div class="flex gap-3 mt-4" style="flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary btn-sm" data-open-modal="editReleaseModal">
+          <i data-lucide="pencil"></i>
+          <span>Edit Release</span>
+        </button>
+        <button type="button" class="btn btn-secondary btn-sm" data-copy-share="https://themoondeves.com/releases/blue-horizon">
+          <i data-lucide="share-2"></i>
+          <span>Share Link</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Release KPI Cards -->
+<section class="kpi-grid kpi-grid-4 mb-6">
+  <div class="kpi-card">
+    <div class="kpi-top">
+      <span class="kpi-label">Total Streams</span>
+      <span class="kpi-icon"><i data-lucide="play"></i></span>
+    </div>
+    <div class="kpi-value">49.8K</div>
+    <div class="kpi-trend muted"><span>Lifetime total</span></div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-top">
+      <span class="kpi-label">Monthly Listeners</span>
+      <span class="kpi-icon"><i data-lucide="users"></i></span>
+    </div>
+    <div class="kpi-value">18.9K</div>
+    <div class="kpi-trend muted"><span>Last 30 days</span></div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-top">
+      <span class="kpi-label">Saves</span>
+      <span class="kpi-icon"><i data-lucide="bookmark"></i></span>
+    </div>
+    <div class="kpi-value">6.4K</div>
+    <div class="kpi-trend muted"><span>Library saves</span></div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-top">
+      <span class="kpi-label">Playlist Additions</span>
+      <span class="kpi-icon"><i data-lucide="list-music"></i></span>
+    </div>
+    <div class="kpi-value">241</div>
+    <div class="kpi-trend muted"><span>Editorial &amp; user</span></div>
+  </div>
+</section>
+
+<!-- Performance Chart + Platform Statistics -->
+<section class="grid-2-1">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Track Performance</h2>
+        <p class="card-subtitle">Daily streaming velocity over the last 30 days</p>
+      </div>
+    </div>
+    <div class="chart-box">
+      <canvas id="releaseDetailChart" data-streams="49800"></canvas>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Platform Statistics</h2>
+        <p class="card-subtitle">Stream share by DSP</p>
+      </div>
+    </div>
+          <div class="progress-list">
+                  <div>
+            <div class="progress-item-top">
+              <span class="font-medium">Spotify</span>
+              <span class="text-secondary tabular-nums">22.9K · 46%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width:46%;"></div>
+            </div>
+          </div>
+                  <div>
+            <div class="progress-item-top">
+              <span class="font-medium">Apple Music</span>
+              <span class="text-secondary tabular-nums">12K · 24%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width:24%;"></div>
+            </div>
+          </div>
+                  <div>
+            <div class="progress-item-top">
+              <span class="font-medium">YouTube Music</span>
+              <span class="text-secondary tabular-nums">9K · 18%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width:18%;"></div>
+            </div>
+          </div>
+                  <div>
+            <div class="progress-item-top">
+              <span class="font-medium">Amazon Music</span>
+              <span class="text-secondary tabular-nums">4K · 8%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width:8%;"></div>
+            </div>
+          </div>
+                  <div>
+            <div class="progress-item-top">
+              <span class="font-medium">Others</span>
+              <span class="text-secondary tabular-nums">2K · 4%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width:4%;"></div>
+            </div>
+          </div>
+              </div>
+      </div>
+</section>
+
+<!-- Edit Release Modal -->
+<div class="modal-backdrop" id="editReleaseModal" aria-hidden="true" role="dialog" aria-labelledby="editReleaseTitle">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 class="card-title" id="editReleaseTitle">Edit Release</h2>
+      <button type="button" class="btn-icon" data-close-modal="editReleaseModal" aria-label="Close modal">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <form method="post" action="release-details-3.html">
+      <input type="hidden" name="csrf_token" value="7ed8258c5009693a7ad4a8c98797f1d4eb75b1c49f1954f115196a46d45ee4ec">
+      <input type="hidden" name="action" value="update_release">
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="form-group full">
+            <label class="form-label" for="edit_title">Track Title</label>
+            <input class="form-control" type="text" id="edit_title" name="title" value="Blue Horizon" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="edit_genre">Genre</label>
+            <input class="form-control" type="text" id="edit_genre" name="genre" value="Downtempo" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="edit_status">Status</label>
+            <select class="form-control" id="edit_status" name="status">
+                              <option value="Published" selected>Published</option>
+                              <option value="Scheduled" >Scheduled</option>
+                              <option value="Draft" >Draft</option>
+                          </select>
+          </div>
+          <div class="form-group full">
+            <label class="form-label" for="edit_desc">Description</label>
+            <textarea class="form-control" id="edit_desc" name="description">Warm arpeggios and crisp percussion inspired by dawn over the Arabian Sea.</textarea>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="editReleaseModal">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+    </main>
+
+    <footer class="app-footer">
+      <span>© 2026 The Moon Devs · Artist Studio</span>
+      <span>Blue Ocean Edition · Live Preview · Vercel Ready</span>
+    </footer>
+  </div>
+</div>
+
+<!-- Shared Upload New Track Modal -->
+<div class="modal-backdrop" id="uploadTrackModal" aria-hidden="true" role="dialog" aria-labelledby="uploadModalTitle">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <h2 class="card-title" id="uploadModalTitle">Upload New Track</h2>
+        <p class="card-subtitle">Submit release metadata for review and distribution.</p>
+      </div>
+      <button type="button" class="btn-icon" data-close-modal="uploadTrackModal" aria-label="Close modal">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <form action="releases.html" method="post" id="uploadTrackForm" novalidate>
+      <input type="hidden" name="csrf_token" value="7ed8258c5009693a7ad4a8c98797f1d4eb75b1c49f1954f115196a46d45ee4ec">
+      <input type="hidden" name="action" value="create_release">
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="form-group full">
+            <label class="form-label" for="track_title">Track Title</label>
+            <input class="form-control" type="text" id="track_title" name="title" placeholder="e.g. Silver Tide" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="track_genre">Genre</label>
+            <select class="form-control" id="track_genre" name="genre" required>
+              <option value="Ambient Electronic">Ambient Electronic</option>
+              <option value="Cinematic Synth">Cinematic Synth</option>
+              <option value="Downtempo">Downtempo</option>
+              <option value="Film Score">Film Score</option>
+              <option value="Electronic">Electronic</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="track_type">Release Type</label>
+            <select class="form-control" id="track_type" name="release_type">
+              <option value="Single">Single</option>
+              <option value="EP">EP</option>
+              <option value="Album">Album</option>
+              <option value="Soundtrack">Soundtrack</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="track_date">Release Date</label>
+            <input class="form-control" type="date" id="track_date" name="release_date" value="2027-01-08" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="track_status">Status</label>
+            <select class="form-control" id="track_status" name="status">
+              <option value="Draft">Draft</option>
+              <option value="Scheduled">Scheduled</option>
+              <option value="Published">Published</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="track_duration">Duration</label>
+            <input class="form-control" type="text" id="track_duration" name="duration" value="03:45" placeholder="MM:SS">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="track_artwork">Cover Art Preset</label>
+            <select class="form-control" id="track_artwork" name="artwork_url">
+              <option value="assets/images/albums/midnight-tide.png">Midnight Tide</option>
+              <option value="assets/images/albums/lunar-echoes.png">Lunar Echoes</option>
+              <option value="assets/images/albums/blue-horizon.png">Blue Horizon</option>
+              <option value="assets/images/albums/deep-current.png">Deep Current</option>
+              <option value="assets/images/albums/cobalt-skyline.png">Cobalt Skyline</option>
+              <option value="assets/images/albums/still-water-signal.png">Still Water Signal</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label class="form-label" for="track_description">Release Notes</label>
+            <textarea class="form-control" id="track_description" name="description" placeholder="Short description, credits, or mood notes..."></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="uploadTrackModal">Cancel</button>
+        <button type="submit" class="btn btn-primary">
+          <i data-lucide="upload"></i>
+          <span>Save Release</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="assets/js/charts.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/interactions.js"></script>
+</body>
+</html>

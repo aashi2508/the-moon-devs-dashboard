@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The Moon Devs – Artist Dashboard for managing music releases, streaming analytics, audience insights, and royalties.">
+  <title>All Releases · The Moon Devs Artist Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/dashboard.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo/moon-devs-logo.svg">
+</head>
+<body>
+<div class="app-shell">
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+<aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+  <a href="dashboard.html" class="sidebar-brand">
+    <img src="assets/images/logo/moon-devs-logo.svg" alt="The Moon Devs logo">
+    <div>
+      <div class="brand-name">The Moon Devs</div>
+      <div class="brand-sub">Artist Studio</div>
+    </div>
+  </a>
+
+  <nav class="sidebar-nav">
+    <ul class="nav-list">
+      <li>
+        <a href="dashboard.html" class="nav-link ">
+          <i data-lucide="layout-grid"></i>
+          <span>Dashboard</span>
+        </a>
+      </li>
+      <li>
+        <a href="releases.html" class="nav-link active">
+          <i data-lucide="disc-3"></i>
+          <span>Releases</span>
+        </a>
+      </li>
+      <li>
+        <a href="analytics.html" class="nav-link ">
+          <i data-lucide="trending-up"></i>
+          <span>Analytics</span>
+        </a>
+      </li>
+      <li>
+        <a href="audience.html" class="nav-link ">
+          <i data-lucide="users"></i>
+          <span>Audience</span>
+        </a>
+      </li>
+      <li>
+        <a href="upcoming-releases.html" class="nav-link ">
+          <i data-lucide="calendar-clock"></i>
+          <span>Upcoming Drops</span>
+        </a>
+      </li>
+      <li>
+        <a href="earnings.html" class="nav-link ">
+          <i data-lucide="wallet"></i>
+          <span>Earnings</span>
+        </a>
+      </li>
+      <li>
+        <a href="settings.html" class="nav-link ">
+          <i data-lucide="settings"></i>
+          <span>Settings</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <div class="sidebar-footer">
+    <a href="profile.html" class="sidebar-artist">
+      <img src="assets/images/artists/aura-avatar.png" alt="Aura">
+      <div class="sidebar-artist-meta">
+        <div class="sidebar-artist-name">Aura</div>
+        <div class="sidebar-artist-role">Verified Artist</div>
+      </div>
+      <i data-lucide="chevron-right" class="sidebar-artist-chevron"></i>
+    </a>
+  </div>
+</aside>
+  <div class="main-area">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="btn-icon mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Open navigation menu">
+          <i data-lucide="menu"></i>
+        </button>
+        <form class="topbar-search" action="releases.html" method="get" role="search">
+          <i data-lucide="search"></i>
+          <input type="search" name="q" placeholder="Search tracks, genres, ISRC..." value="" aria-label="Search releases">
+        </form>
+      </div>
+
+      <div class="topbar-right">
+        <span class="mode-pill demo" title="Interactive live preview on Vercel.">
+          <span class="dot"></span>
+          <span class="mode-label">Live Preview</span>
+        </span>
+
+        <a href="notifications.html" class="btn-icon notif-trigger" aria-label="Notifications (3 unread)">
+          <i data-lucide="bell"></i>
+                      <span class="notif-dot"></span>
+                  </a>
+
+        <div class="dropdown" id="profileDropdown">
+          <button class="avatar-trigger" type="button" data-dropdown-toggle="profileDropdown" aria-expanded="false">
+            <img src="assets/images/artists/aura-avatar.png" alt="Aura">
+            <span>Aura</span>
+            <i data-lucide="chevron-down" style="width:14px;height:14px;color:var(--text-secondary);"></i>
+          </button>
+          <div class="dropdown-menu" role="menu">
+            <a href="profile.html" class="dropdown-item" role="menuitem">
+              <i data-lucide="user"></i>
+              <span>Artist Profile</span>
+            </a>
+            <a href="earnings.html" class="dropdown-item" role="menuitem">
+              <i data-lucide="wallet"></i>
+              <span>Earnings</span>
+            </a>
+            <a href="settings.html" class="dropdown-item" role="menuitem">
+              <i data-lucide="settings"></i>
+              <span>Settings</span>
+            </a>
+            <div class="dropdown-divider"></div>
+            <a href="login.html" class="dropdown-item danger" role="menuitem">
+              <i data-lucide="log-out"></i>
+              <span>Log out</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-content">
+      
+<div class="page-header">
+  <div>
+    <h1 class="page-title">All Releases</h1>
+    <p class="page-subtitle">Manage your catalog, inspect stream totals, and track release statuses.</p>
+  </div>
+  <div class="page-actions">
+    <button type="button" class="btn btn-primary" data-open-modal="uploadTrackModal">
+      <i data-lucide="upload"></i>
+      <span>Upload New Track</span>
+    </button>
+  </div>
+</div>
+
+<!-- Boxed Filter Toolbar -->
+<div class="filter-bar-card">
+  <div class="filter-group">
+    <div class="filter-search">
+      <i data-lucide="search"></i>
+      <input type="search" class="form-control" id="releaseSearchInput" placeholder="Filter by song title..." value="" aria-label="Filter by song title">
+    </div>
+    <select class="form-control filter-select" id="releaseStatusFilter" aria-label="Filter by status">
+      <option value="">All Statuses</option>
+      <option value="Published">Published</option>
+      <option value="Scheduled">Scheduled</option>
+      <option value="Draft">Draft</option>
+    </select>
+    <select class="form-control filter-select" id="releaseGenreFilter" aria-label="Filter by genre">
+      <option value="">All Genres</option>
+              <option value="Ambient Electronic">Ambient Electronic</option>
+              <option value="Cinematic Synth">Cinematic Synth</option>
+              <option value="Downtempo">Downtempo</option>
+              <option value="Film Score">Film Score</option>
+          </select>
+  </div>
+
+  <div class="filter-toolbar-right">
+    <span class="release-count-label" id="releaseCountLabel">7 releases</span>
+    <div class="segmented-control" role="group" aria-label="Toggle view layout">
+      <button type="button" class="segmented-btn active" id="viewGridBtn" data-release-view="grid" aria-label="Grid view" title="Grid view">
+        <i data-lucide="layout-grid" style="width:15px;height:15px;vertical-align:middle;"></i>
+      </button>
+      <button type="button" class="segmented-btn" id="viewListBtn" data-release-view="list" aria-label="List view" title="List view">
+        <i data-lucide="list" style="width:15px;height:15px;vertical-align:middle;"></i>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div id="releasesContainer">
+  <!-- 4-Column Grid View -->
+  <div class="releases-grid" id="releasesGrid">
+                <article
+        class="release-card"
+        data-release-item
+        data-title="midnight tide"
+        data-status="Published"
+        data-genre="Ambient Electronic"
+      >
+        <a href="release-details-1.html" class="release-card-art-wrap">
+          <img src="assets/images/albums/midnight-tide.png" alt="Midnight Tide" class="release-card-art" loading="lazy">
+        </a>
+
+        <div class="release-card-body">
+          <div class="release-card-top">
+            <a href="release-details-1.html" class="release-card-title" title="Midnight Tide">
+              Midnight Tide            </a>
+            <span class="status-pill pill-published">
+              Published            </span>
+          </div>
+
+          <div class="release-card-sub">
+            Ambient Electronic · Dec 10, 2026          </div>
+
+          <div class="release-card-footer">
+            <span class="release-card-streams tabular-nums ">
+              84,200 streams            </span>
+
+            <div class="dropdown release-more-dropdown" id="releaseMenu1">
+              <button type="button" class="release-more-btn" data-dropdown-toggle="releaseMenu1" aria-label="More options for Midnight Tide" aria-expanded="false">
+                <i data-lucide="more-horizontal"></i>
+              </button>
+              <div class="dropdown-menu" role="menu">
+                <a href="release-details-1.html" class="dropdown-item" role="menuitem">
+                  <i data-lucide="eye"></i>
+                  <span>View Details</span>
+                </a>
+                <a href="release-details-1.html" class="dropdown-item" role="menuitem">
+                  <i data-lucide="pencil"></i>
+                  <span>Edit Release</span>
+                </a>
+                <button type="button" class="dropdown-item" style="width:100%;text-align:left;" data-copy-share="https://themoondeves.com/releases/midnight-tide" role="menuitem">
+                  <i data-lucide="share-2"></i>
+                  <span>Copy Share Link</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+                <article
+        class="release-card"
+        data-release-item
+        data-title="lunar echoes"
+        data-status="Published"
+        data-genre="Cinematic Synth"
+      >
+        <a href="release-details-2.html" class="release-card-art-wrap">
+          <img src="assets/images/albums/lunar-echoes.png" alt="Lunar Echoes" class="release-card-art" loading="lazy">
+        </a>
+
+        <div class="release-card-body">
+          <div class="release-card-top">
+            <a href="release-details-2.html" class="release-card-title" title="Lunar Echoes">
+              Lunar Echoes            </a>
+            <span class="status-pill pill-published">
+              Published            </span>
+          </div>
+
+          <div class="release-card-sub">
+            Cinematic Synth · Nov 18, 2026          </div>
+
+          <div class="release-card-footer">
+            <span class="release-card-streams tabular-nums ">
+              61,500 streams            </span>
+
+            <div class="dropdown release-more-dropdown" id="releaseMenu2">
+              <button type="button" class="release-more-btn" data-dropdown-toggle="releaseMenu2" aria-label="More options for Lunar Echoes" aria-expanded="false">
+                <i data-lucide="more-horizontal"></i>
+              </button>
+              <div class="dropdown-menu" role="menu">
+                <a href="release-details-2.html" class="dropdown-item" role="menuitem">
+                  <i data-lucide="eye"></i>
+                  <span>View Details</span>
+                </a>
+                <a href="release-details-2.html" class="dropdown-item" role="menuitem">
+                  <i data-lucide="pencil"></i>
+                  <span>Edit Release</span>
+                </a>
+                <button type="button" class="dropdown-item" style="width:100%;text-align:left;" data-copy-share="https://themoondeves.com/releases/lunar-echoes" role="menuitem">
+                  <i data-lucide="share-2"></i>
+                  <span>Copy Share Link</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+                <article
+        class="release-card"
+        data-release-item
+        data-title="blue horizon"
+        data-status="Published"
+        data-genre="Downtempo"
+      >
+        <a href="release-details-3.html" class="release-card-art-wrap">
+          <img src="assets/images/albums/blue-horizon.png" alt="Blue Horizon" class="release-card-art" loading="lazy">
+        </a>
+
+        <div class="release-card-body">
+          <div class="release-card-top">
+            <a href="release-details-3.html" class="release-card-title" title="Blue Horizon">
+              Blue Horizon            </a>
+            <span class="status-pill pill-published">
+              Published            </span>
+          </div>
+
+          <div class="release-card-sub">
+            Downtempo · Oct 29, 2026          </div>
+
+          <div class="release-card-footer">
+            <span class="release-card-streams tabular-nums ">
+              49,800 streams            </span>
+
+            <div class="dropdown release-more-dropdown" id="releaseMenu3">
+              <button type="button" class="release-more-btn" data-dropdown-toggle="releaseMenu3" aria-label="More options for Blue Horizon" aria-expanded="false">
+                <i data-lucide="more-horizontal"></i>
+              </button>
+              <div class="dropdown-menu" role="menu">
+                <a href="release-details-3.html" class="dropdown-item" role="menuitem">
+                  <i data-lucide="eye"></i>
+                  <span>View Details</span>
+                </a>
+                <a href="release-details-3.html" class="dropdown-item" role="menuitem">
+                  <i data-lucide="pencil"></i>
+                  <span>Edit Release</span>
+                </a>
+                <button type="button" class="dropdown-item" style="width:100%;text-align:left;" data-copy-share="https://themoondeves.com/releases/blue-horizon" role="menuitem">
+                  <i data-lucide="share-2"></i>
+                  <span>Copy Share Link</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+                <article
+        class="release-card"
+        data-release-item
+        data-title="deep current"
+        data-status="Published"
+        data-genre="Ambient Electronic"
+      >
+        <a href="release-details-4.html" class="release-card-art-wrap">
+          <img src="assets/images/albums/deep-current.png" alt="Deep Current" class="release-card-art" loading="lazy">
+        </a>
+
+        <div class="release-card-body">
+          <div class="release-card-top">
+            <a href="release-details-4.html" class="release-card-title" title="Deep Current">
+              Deep Current            </a>
+            <span class="status-pill pill-published">
+              Published            </span>
+          </div>
+
+          <div class="release-card-sub">
+            Ambient Electronic · Sep 22, 2026          </div>
+
+          <div class="release-card-footer">
+            <span class="release-card-streams tabular-nums ">
+              31,200 streams            </span>
+
+            <div class="dropdown release-more-dropdown" id="releaseMenu4">
+              <button type="button" class="release-more-btn" data-dropdown-toggle="releaseMenu4" aria-label="More options for Deep Current" aria-expanded="false">
+                <i data-lucide="more-horizontal"></i>
+              </button>
+              <div class="dropdown-menu" role="menu">
+                <a href="release-details-4.html" class="dropdown-item" role="menuitem">
+                  <i data-lucide="eye"></i>
+                  <span>View Details</span>
+                </a>
+                <a href="release-details-4.html" class="dropdown-item" role="menuitem">
+                  <i data-lucide="pencil"></i>
+                  <span>Edit Release</span>
+                </a>
+                <button type="button" class="dropdown-item" style="width:100%;text-align:left;" data-copy-share="https://themoondeves.com/releases/deep-current" role="menuitem">
+                  <i data-lucide="share-2"></i>
+                  <span>Copy Share Link</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+                <article
+        class="release-card"
+        data-release-item
+        data-title="cobalt skyline"
+        data-status="Published"
+        data-genre="Film Score"
+      >
+        <a href="release-details-5.html" class="release-card-art-wrap">
+          <img src="assets/images/albums/cobalt-skyline.png" alt="Cobalt Skyline" class="release-card-art" loading="lazy">
+        </a>
+
+        <div class="release-card-body">
+          <div class="release-card-top">
+            <a href="release-details-5.html" class="release-card-title" title="Cobalt Skyline">
+              Cobalt Skyline            </a>
+            <span class="status-pill pill-published">
+              Published            </span>
+          </div>
+
+          <div class="release-card-sub">
+            Film Score · Aug 14, 2026          </div>
+
+          <div class="release-card-footer">
+            <span class="release-card-streams tabular-nums ">
+              18,300 streams            </span>
+
+            <div class="dropdown release-more-dropdown" id="releaseMenu5">
+              <button type="button" class="release-more-btn" data-dropdown-toggle="releaseMenu5" aria-label="More options for Cobalt Skyline" aria-expanded="false">
+                <i data-lucide="more-horizontal"></i>
+              </button>
+              <div class="dropdown-menu" role="menu">
+                <a href="release-details-5.html" class="dropdown-item" role="menuitem">
+                  <i data-lucide="eye"></i>
+                  <span>View Details</span>
+                </a>
+                <a href="release-details-5.html" class="dropdown-item" role="menuitem">
+                  <i data-lucide="pencil"></i>
+                  <span>Edit Release</span>
+                </a>
+                <button type="button" class="dropdown-item" style="width:100%;text-align:left;" data-copy-share="https://themoondeves.com/releases/cobalt-skyline" role="menuitem">
+                  <i data-lucide="share-2"></i>
+                  <span>Copy Share Link</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+                <article
+        class="release-card"
+        data-release-item
+        data-title="still water signal"
+        data-status="Scheduled"
+        data-genre="Downtempo"
+      >
+        <a href="release-details-6.html" class="release-card-art-wrap">
+          <img src="assets/images/albums/still-water-signal.png" alt="Still Water Signal" class="release-card-art" loading="lazy">
+        </a>
+
+        <div class="release-card-body">
+          <div class="release-card-top">
+            <a href="release-details-6.html" class="release-card-title" title="Still Water Signal">
+              Still Water Signal            </a>
+            <span class="status-pill pill-scheduled">
+              Scheduled            </span>
+          </div>
+
+          <div class="release-card-sub">
+            Downtempo · Jan 08, 2027          </div>
+
+          <div class="release-card-footer">
+            <span class="release-card-streams tabular-nums is-empty">
+              — streams            </span>
+
+            <div class="dropdown release-more-dropdown" id="releaseMenu6">
+              <button type="button" class="release-more-btn" data-dropdown-toggle="releaseMenu6" aria-label="More options for Still Water Signal" aria-expanded="false">
+                <i data-lucide="more-horizontal"></i>
+              </button>
+              <div class="dropdown-menu" role="menu">
+                <a href="release-details-6.html" class="dropdown-item" role="menuitem">
+                  <i data-lucide="eye"></i>
+                  <span>View Details</span>
+                </a>
+                <a href="release-details-6.html" class="dropdown-item" role="menuitem">
+                  <i data-lucide="pencil"></i>
+                  <span>Edit Release</span>
+                </a>
+                <button type="button" class="dropdown-item" style="width:100%;text-align:left;" data-copy-share="https://themoondeves.com/releases/still-water-signal" role="menuitem">
+                  <i data-lucide="share-2"></i>
+                  <span>Copy Share Link</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+                <article
+        class="release-card"
+        data-release-item
+        data-title="orbit overture"
+        data-status="Draft"
+        data-genre="Cinematic Synth"
+      >
+        <a href="release-details-7.html" class="release-card-art-wrap">
+          <img src="assets/images/albums/lunar-echoes.png" alt="Orbit Overture" class="release-card-art" loading="lazy">
+        </a>
+
+        <div class="release-card-body">
+          <div class="release-card-top">
+            <a href="release-details-7.html" class="release-card-title" title="Orbit Overture">
+              Orbit Overture            </a>
+            <span class="status-pill pill-draft">
+              Draft            </span>
+          </div>
+
+          <div class="release-card-sub">
+            Cinematic Synth · TBD          </div>
+
+          <div class="release-card-footer">
+            <span class="release-card-streams tabular-nums is-empty">
+              — streams            </span>
+
+            <div class="dropdown release-more-dropdown" id="releaseMenu7">
+              <button type="button" class="release-more-btn" data-dropdown-toggle="releaseMenu7" aria-label="More options for Orbit Overture" aria-expanded="false">
+                <i data-lucide="more-horizontal"></i>
+              </button>
+              <div class="dropdown-menu" role="menu">
+                <a href="release-details-7.html" class="dropdown-item" role="menuitem">
+                  <i data-lucide="eye"></i>
+                  <span>View Details</span>
+                </a>
+                <a href="release-details-7.html" class="dropdown-item" role="menuitem">
+                  <i data-lucide="pencil"></i>
+                  <span>Edit Release</span>
+                </a>
+                <button type="button" class="dropdown-item" style="width:100%;text-align:left;" data-copy-share="https://themoondeves.com/releases/orbit-overture" role="menuitem">
+                  <i data-lucide="share-2"></i>
+                  <span>Copy Share Link</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+      </div>
+
+  <!-- List View -->
+  <div class="card releases-list-view">
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Release</th>
+            <th>Genre</th>
+            <th>Release Date</th>
+            <th>Streams</th>
+            <th>Status</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+                                  <tr
+              data-release-item
+              data-title="midnight tide"
+              data-status="Published"
+              data-genre="Ambient Electronic"
+            >
+              <td>
+                <a href="release-details-1.html" class="flex items-center gap-3">
+                  <img src="assets/images/albums/midnight-tide.png" alt="Midnight Tide" class="track-cover" style="width:44px;height:44px;">
+                  <div>
+                    <div class="font-semibold">Midnight Tide</div>
+                    <div class="text-xs text-secondary">Single · 03:48</div>
+                  </div>
+                </a>
+              </td>
+              <td class="text-secondary">Ambient Electronic</td>
+              <td class="text-secondary">Dec 10, 2026</td>
+              <td class="tabular-nums font-medium">84,200</td>
+              <td><span class="status-pill pill-published">Published</span></td>
+              <td style="text-align:right;">
+                <a href="release-details-1.html" class="btn btn-secondary btn-sm">Details</a>
+              </td>
+            </tr>
+                                  <tr
+              data-release-item
+              data-title="lunar echoes"
+              data-status="Published"
+              data-genre="Cinematic Synth"
+            >
+              <td>
+                <a href="release-details-2.html" class="flex items-center gap-3">
+                  <img src="assets/images/albums/lunar-echoes.png" alt="Lunar Echoes" class="track-cover" style="width:44px;height:44px;">
+                  <div>
+                    <div class="font-semibold">Lunar Echoes</div>
+                    <div class="text-xs text-secondary">EP · 04:12</div>
+                  </div>
+                </a>
+              </td>
+              <td class="text-secondary">Cinematic Synth</td>
+              <td class="text-secondary">Nov 18, 2026</td>
+              <td class="tabular-nums font-medium">61,500</td>
+              <td><span class="status-pill pill-published">Published</span></td>
+              <td style="text-align:right;">
+                <a href="release-details-2.html" class="btn btn-secondary btn-sm">Details</a>
+              </td>
+            </tr>
+                                  <tr
+              data-release-item
+              data-title="blue horizon"
+              data-status="Published"
+              data-genre="Downtempo"
+            >
+              <td>
+                <a href="release-details-3.html" class="flex items-center gap-3">
+                  <img src="assets/images/albums/blue-horizon.png" alt="Blue Horizon" class="track-cover" style="width:44px;height:44px;">
+                  <div>
+                    <div class="font-semibold">Blue Horizon</div>
+                    <div class="text-xs text-secondary">Single · 03:26</div>
+                  </div>
+                </a>
+              </td>
+              <td class="text-secondary">Downtempo</td>
+              <td class="text-secondary">Oct 29, 2026</td>
+              <td class="tabular-nums font-medium">49,800</td>
+              <td><span class="status-pill pill-published">Published</span></td>
+              <td style="text-align:right;">
+                <a href="release-details-3.html" class="btn btn-secondary btn-sm">Details</a>
+              </td>
+            </tr>
+                                  <tr
+              data-release-item
+              data-title="deep current"
+              data-status="Published"
+              data-genre="Ambient Electronic"
+            >
+              <td>
+                <a href="release-details-4.html" class="flex items-center gap-3">
+                  <img src="assets/images/albums/deep-current.png" alt="Deep Current" class="track-cover" style="width:44px;height:44px;">
+                  <div>
+                    <div class="font-semibold">Deep Current</div>
+                    <div class="text-xs text-secondary">Single · 04:05</div>
+                  </div>
+                </a>
+              </td>
+              <td class="text-secondary">Ambient Electronic</td>
+              <td class="text-secondary">Sep 22, 2026</td>
+              <td class="tabular-nums font-medium">31,200</td>
+              <td><span class="status-pill pill-published">Published</span></td>
+              <td style="text-align:right;">
+                <a href="release-details-4.html" class="btn btn-secondary btn-sm">Details</a>
+              </td>
+            </tr>
+                                  <tr
+              data-release-item
+              data-title="cobalt skyline"
+              data-status="Published"
+              data-genre="Film Score"
+            >
+              <td>
+                <a href="release-details-5.html" class="flex items-center gap-3">
+                  <img src="assets/images/albums/cobalt-skyline.png" alt="Cobalt Skyline" class="track-cover" style="width:44px;height:44px;">
+                  <div>
+                    <div class="font-semibold">Cobalt Skyline</div>
+                    <div class="text-xs text-secondary">Soundtrack · 02:58</div>
+                  </div>
+                </a>
+              </td>
+              <td class="text-secondary">Film Score</td>
+              <td class="text-secondary">Aug 14, 2026</td>
+              <td class="tabular-nums font-medium">18,300</td>
+              <td><span class="status-pill pill-published">Published</span></td>
+              <td style="text-align:right;">
+                <a href="release-details-5.html" class="btn btn-secondary btn-sm">Details</a>
+              </td>
+            </tr>
+                                  <tr
+              data-release-item
+              data-title="still water signal"
+              data-status="Scheduled"
+              data-genre="Downtempo"
+            >
+              <td>
+                <a href="release-details-6.html" class="flex items-center gap-3">
+                  <img src="assets/images/albums/still-water-signal.png" alt="Still Water Signal" class="track-cover" style="width:44px;height:44px;">
+                  <div>
+                    <div class="font-semibold">Still Water Signal</div>
+                    <div class="text-xs text-secondary">Single · 03:52</div>
+                  </div>
+                </a>
+              </td>
+              <td class="text-secondary">Downtempo</td>
+              <td class="text-secondary">Jan 08, 2027</td>
+              <td class="tabular-nums font-medium">—</td>
+              <td><span class="status-pill pill-scheduled">Scheduled</span></td>
+              <td style="text-align:right;">
+                <a href="release-details-6.html" class="btn btn-secondary btn-sm">Details</a>
+              </td>
+            </tr>
+                                  <tr
+              data-release-item
+              data-title="orbit overture"
+              data-status="Draft"
+              data-genre="Cinematic Synth"
+            >
+              <td>
+                <a href="release-details-7.html" class="flex items-center gap-3">
+                  <img src="assets/images/albums/lunar-echoes.png" alt="Orbit Overture" class="track-cover" style="width:44px;height:44px;">
+                  <div>
+                    <div class="font-semibold">Orbit Overture</div>
+                    <div class="text-xs text-secondary">Single · 04:20</div>
+                  </div>
+                </a>
+              </td>
+              <td class="text-secondary">Cinematic Synth</td>
+              <td class="text-secondary">TBD</td>
+              <td class="tabular-nums font-medium">—</td>
+              <td><span class="status-pill pill-draft">Draft</span></td>
+              <td style="text-align:right;">
+                <a href="release-details-7.html" class="btn btn-secondary btn-sm">Details</a>
+              </td>
+            </tr>
+                  </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="card mt-4" id="releasesEmptyState" style="display:none;text-align:center;padding:44px 20px;">
+  <p class="font-semibold">No releases match your current filters.</p>
+  <p class="text-secondary text-sm mt-1">Try adjusting your search query, status, or genre filter.</p>
+</div>
+
+    </main>
+
+    <footer class="app-footer">
+      <span>© 2026 The Moon Devs · Artist Studio</span>
+      <span>Blue Ocean Edition · Live Preview · Vercel Ready</span>
+    </footer>
+  </div>
+</div>
+
+<!-- Shared Upload New Track Modal -->
+<div class="modal-backdrop" id="uploadTrackModal" aria-hidden="true" role="dialog" aria-labelledby="uploadModalTitle">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <h2 class="card-title" id="uploadModalTitle">Upload New Track</h2>
+        <p class="card-subtitle">Submit release metadata for review and distribution.</p>
+      </div>
+      <button type="button" class="btn-icon" data-close-modal="uploadTrackModal" aria-label="Close modal">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <form action="releases.html" method="post" id="uploadTrackForm" novalidate>
+      <input type="hidden" name="csrf_token" value="88647a64315692ab4f494fe33bf3321f4f981a5ace6ff917187744f5f5d31ba3">
+      <input type="hidden" name="action" value="create_release">
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="form-group full">
+            <label class="form-label" for="track_title">Track Title</label>
+            <input class="form-control" type="text" id="track_title" name="title" placeholder="e.g. Silver Tide" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="track_genre">Genre</label>
+            <select class="form-control" id="track_genre" name="genre" required>
+              <option value="Ambient Electronic">Ambient Electronic</option>
+              <option value="Cinematic Synth">Cinematic Synth</option>
+              <option value="Downtempo">Downtempo</option>
+              <option value="Film Score">Film Score</option>
+              <option value="Electronic">Electronic</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="track_type">Release Type</label>
+            <select class="form-control" id="track_type" name="release_type">
+              <option value="Single">Single</option>
+              <option value="EP">EP</option>
+              <option value="Album">Album</option>
+              <option value="Soundtrack">Soundtrack</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="track_date">Release Date</label>
+            <input class="form-control" type="date" id="track_date" name="release_date" value="2027-01-08" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="track_status">Status</label>
+            <select class="form-control" id="track_status" name="status">
+              <option value="Draft">Draft</option>
+              <option value="Scheduled">Scheduled</option>
+              <option value="Published">Published</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="track_duration">Duration</label>
+            <input class="form-control" type="text" id="track_duration" name="duration" value="03:45" placeholder="MM:SS">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="track_artwork">Cover Art Preset</label>
+            <select class="form-control" id="track_artwork" name="artwork_url">
+              <option value="assets/images/albums/midnight-tide.png">Midnight Tide</option>
+              <option value="assets/images/albums/lunar-echoes.png">Lunar Echoes</option>
+              <option value="assets/images/albums/blue-horizon.png">Blue Horizon</option>
+              <option value="assets/images/albums/deep-current.png">Deep Current</option>
+              <option value="assets/images/albums/cobalt-skyline.png">Cobalt Skyline</option>
+              <option value="assets/images/albums/still-water-signal.png">Still Water Signal</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label class="form-label" for="track_description">Release Notes</label>
+            <textarea class="form-control" id="track_description" name="description" placeholder="Short description, credits, or mood notes..."></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="uploadTrackModal">Cancel</button>
+        <button type="submit" class="btn btn-primary">
+          <i data-lucide="upload"></i>
+          <span>Save Release</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/interactions.js"></script>
+</body>
+</html>

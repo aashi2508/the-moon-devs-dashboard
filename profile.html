@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The Moon Devs – Artist Dashboard for managing music releases, streaming analytics, audience insights, and royalties.">
+  <title>Artist Profile · The Moon Devs Artist Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/dashboard.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo/moon-devs-logo.svg">
+</head>
+<body>
+<div class="app-shell">
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+<aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+  <a href="dashboard.html" class="sidebar-brand">
+    <img src="assets/images/logo/moon-devs-logo.svg" alt="The Moon Devs logo">
+    <div>
+      <div class="brand-name">The Moon Devs</div>
+      <div class="brand-sub">Artist Studio</div>
+    </div>
+  </a>
+
+  <nav class="sidebar-nav">
+    <ul class="nav-list">
+      <li>
+        <a href="dashboard.html" class="nav-link ">
+          <i data-lucide="layout-grid"></i>
+          <span>Dashboard</span>
+        </a>
+      </li>
+      <li>
+        <a href="releases.html" class="nav-link ">
+          <i data-lucide="disc-3"></i>
+          <span>Releases</span>
+        </a>
+      </li>
+      <li>
+        <a href="analytics.html" class="nav-link ">
+          <i data-lucide="trending-up"></i>
+          <span>Analytics</span>
+        </a>
+      </li>
+      <li>
+        <a href="audience.html" class="nav-link ">
+          <i data-lucide="users"></i>
+          <span>Audience</span>
+        </a>
+      </li>
+      <li>
+        <a href="upcoming-releases.html" class="nav-link ">
+          <i data-lucide="calendar-clock"></i>
+          <span>Upcoming Drops</span>
+        </a>
+      </li>
+      <li>
+        <a href="earnings.html" class="nav-link ">
+          <i data-lucide="wallet"></i>
+          <span>Earnings</span>
+        </a>
+      </li>
+      <li>
+        <a href="settings.html" class="nav-link ">
+          <i data-lucide="settings"></i>
+          <span>Settings</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <div class="sidebar-footer">
+    <a href="profile.html" class="sidebar-artist">
+      <img src="assets/images/artists/aura-avatar.png" alt="Aura">
+      <div class="sidebar-artist-meta">
+        <div class="sidebar-artist-name">Aura</div>
+        <div class="sidebar-artist-role">Verified Artist</div>
+      </div>
+      <i data-lucide="chevron-right" class="sidebar-artist-chevron"></i>
+    </a>
+  </div>
+</aside>
+  <div class="main-area">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="btn-icon mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Open navigation menu">
+          <i data-lucide="menu"></i>
+        </button>
+        <form class="topbar-search" action="releases.html" method="get" role="search">
+          <i data-lucide="search"></i>
+          <input type="search" name="q" placeholder="Search tracks, genres, ISRC..." value="" aria-label="Search releases">
+        </form>
+      </div>
+
+      <div class="topbar-right">
+        <span class="mode-pill demo" title="Interactive live preview on Vercel.">
+          <span class="dot"></span>
+          <span class="mode-label">Live Preview</span>
+        </span>
+
+        <a href="notifications.html" class="btn-icon notif-trigger" aria-label="Notifications (3 unread)">
+          <i data-lucide="bell"></i>
+                      <span class="notif-dot"></span>
+                  </a>
+
+        <div class="dropdown" id="profileDropdown">
+          <button class="avatar-trigger" type="button" data-dropdown-toggle="profileDropdown" aria-expanded="false">
+            <img src="assets/images/artists/aura-avatar.png" alt="Aura">
+            <span>Aura</span>
+            <i data-lucide="chevron-down" style="width:14px;height:14px;color:var(--text-secondary);"></i>
+          </button>
+          <div class="dropdown-menu" role="menu">
+            <a href="profile.html" class="dropdown-item" role="menuitem">
+              <i data-lucide="user"></i>
+              <span>Artist Profile</span>
+            </a>
+            <a href="earnings.html" class="dropdown-item" role="menuitem">
+              <i data-lucide="wallet"></i>
+              <span>Earnings</span>
+            </a>
+            <a href="settings.html" class="dropdown-item" role="menuitem">
+              <i data-lucide="settings"></i>
+              <span>Settings</span>
+            </a>
+            <div class="dropdown-divider"></div>
+            <a href="login.html" class="dropdown-item danger" role="menuitem">
+              <i data-lucide="log-out"></i>
+              <span>Log out</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-content">
+      
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Artist Profile</h1>
+    <p class="page-subtitle">Manage how your identity and social links appear across The Moon Devs.</p>
+  </div>
+  <div class="page-actions">
+    <button type="button" class="btn btn-primary" data-open-modal="editProfileModal">
+      <i data-lucide="pencil"></i>
+      <span>Edit Profile</span>
+    </button>
+  </div>
+</div>
+
+<div class="card mb-6">
+  <div class="profile-header-card">
+    <img src="assets/images/artists/aura-avatar.png" alt="Aura" class="profile-avatar-lg">
+    <div style="flex:1;min-width:0;">
+      <div class="flex items-center gap-2" style="flex-wrap:wrap;">
+        <h2 class="page-title" style="font-size:1.4rem;">Aura</h2>
+        <span class="badge badge-success badge-no-dot">Verified Artist</span>
+      </div>
+      <div class="text-soft text-sm mt-1">@aura.moondeves · aura@themoondeves.com</div>
+      <div class="meta-chips">
+        <span class="meta-chip"><i data-lucide="music" style="width:14px;height:14px;"></i> Ambient Electronic</span>
+        <span class="meta-chip"><i data-lucide="map-pin" style="width:14px;height:14px;"></i> Mumbai, India</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="grid-2-1">
+  <div class="card">
+    <div class="card-header">
+      <h2 class="card-title">Artist Biography</h2>
+    </div>
+    <p class="text-secondary" style="line-height:1.7;">Aura is an electronic composer and cinematic vocalist signed to The Moon Devs, crafting atmospheric soundscapes that blend nocturnal synth architecture with organic film textures.</p>
+
+    <div class="mt-6" style="padding-top:18px;border-top:1px solid var(--border-subtle);">
+      <div class="form-grid">
+        <div>
+          <div class="text-xs text-secondary">Primary Genre</div>
+          <div class="font-medium mt-1">Ambient Electronic</div>
+        </div>
+        <div>
+          <div class="text-xs text-secondary">Base Location</div>
+          <div class="font-medium mt-1">Mumbai, India</div>
+        </div>
+        <div>
+          <div class="text-xs text-secondary">Contact Email</div>
+          <div class="font-medium mt-1">aura@themoondeves.com</div>
+        </div>
+        <div>
+          <div class="text-xs text-secondary">Label / Studio</div>
+          <div class="font-medium mt-1">The Moon Devs</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h2 class="card-title">Social &amp; Streaming Links</h2>
+    </div>
+    <div class="flex-col gap-3">
+                    <a href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer" class="social-link-row">
+          <span class="flex items-center gap-3">
+            <i data-lucide="music-2" style="width:16px;height:16px;color:var(--blue-secondary);"></i>
+            <span class="font-medium text-sm">Spotify</span>
+          </span>
+          <i data-lucide="external-link" style="width:14px;height:14px;color:var(--text-secondary);"></i>
+        </a>
+              <a href="https://music.apple.com/" target="_blank" rel="noopener noreferrer" class="social-link-row">
+          <span class="flex items-center gap-3">
+            <i data-lucide="disc" style="width:16px;height:16px;color:var(--blue-secondary);"></i>
+            <span class="font-medium text-sm">Apple Music</span>
+          </span>
+          <i data-lucide="external-link" style="width:14px;height:14px;color:var(--text-secondary);"></i>
+        </a>
+              <a href="https://youtube.com/" target="_blank" rel="noopener noreferrer" class="social-link-row">
+          <span class="flex items-center gap-3">
+            <i data-lucide="youtube" style="width:16px;height:16px;color:var(--blue-secondary);"></i>
+            <span class="font-medium text-sm">YouTube</span>
+          </span>
+          <i data-lucide="external-link" style="width:14px;height:14px;color:var(--text-secondary);"></i>
+        </a>
+              <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" class="social-link-row">
+          <span class="flex items-center gap-3">
+            <i data-lucide="instagram" style="width:16px;height:16px;color:var(--blue-secondary);"></i>
+            <span class="font-medium text-sm">Instagram</span>
+          </span>
+          <i data-lucide="external-link" style="width:14px;height:14px;color:var(--text-secondary);"></i>
+        </a>
+              <a href="https://x.com/" target="_blank" rel="noopener noreferrer" class="social-link-row">
+          <span class="flex items-center gap-3">
+            <i data-lucide="at-sign" style="width:16px;height:16px;color:var(--blue-secondary);"></i>
+            <span class="font-medium text-sm">X (Twitter)</span>
+          </span>
+          <i data-lucide="external-link" style="width:14px;height:14px;color:var(--text-secondary);"></i>
+        </a>
+          </div>
+  </div>
+</section>
+
+<!-- Edit Profile Modal -->
+<div class="modal-backdrop" id="editProfileModal" aria-hidden="true" role="dialog" aria-labelledby="editProfileTitle">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 class="card-title" id="editProfileTitle">Edit Artist Profile</h2>
+      <button type="button" class="btn-icon" data-close-modal="editProfileModal" aria-label="Close modal">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <form method="post" action="profile.html">
+      <input type="hidden" name="csrf_token" value="73dbe5120a43d4539ff28fefdc891ff7a7ce28fb9acd59e5ec8999068b471824">
+      <input type="hidden" name="action" value="update_profile">
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label" for="prof_name">Artist Name</label>
+            <input class="form-control" type="text" id="prof_name" name="artist_name" value="Aura" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="prof_email">Email</label>
+            <input class="form-control" type="email" id="prof_email" name="email" value="aura@themoondeves.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="prof_genre">Genre</label>
+            <input class="form-control" type="text" id="prof_genre" name="genre" value="Ambient Electronic">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="prof_loc">Location</label>
+            <input class="form-control" type="text" id="prof_loc" name="location" value="Mumbai, India">
+          </div>
+          <div class="form-group full">
+            <label class="form-label" for="prof_bio">Biography</label>
+            <textarea class="form-control" id="prof_bio" name="bio">Aura is an electronic composer and cinematic vocalist signed to The Moon Devs, crafting atmospheric soundscapes that blend nocturnal synth architecture with organic film textures.</textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="prof_spotify">Spotify URL</label>
+            <input class="form-control" type="url" id="prof_spotify" name="spotify_url" value="https://open.spotify.com/">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="prof_apple">Apple Music URL</label>
+            <input class="form-control" type="url" id="prof_apple" name="apple_music_url" value="https://music.apple.com/">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="prof_youtube">YouTube URL</label>
+            <input class="form-control" type="url" id="prof_youtube" name="youtube_url" value="https://youtube.com/">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="prof_ig">Instagram URL</label>
+            <input class="form-control" type="url" id="prof_ig" name="instagram_url" value="https://instagram.com/">
+          </div>
+          <div class="form-group full">
+            <label class="form-label" for="prof_x">X (Twitter) URL</label>
+            <input class="form-control" type="url" id="prof_x" name="x_url" value="https://x.com/">
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="editProfileModal">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Profile</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+    </main>
+
+    <footer class="app-footer">
+      <span>© 2026 The Moon Devs · Artist Studio</span>
+      <span>Blue Ocean Edition · Live Preview · Vercel Ready</span>
+    </footer>
+  </div>
+</div>
+
+<!-- Shared Upload New Track Modal -->
+<div class="modal-backdrop" id="uploadTrackModal" aria-hidden="true" role="dialog" aria-labelledby="uploadModalTitle">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <h2 class="card-title" id="uploadModalTitle">Upload New Track</h2>
+        <p class="card-subtitle">Submit release metadata for review and distribution.</p>
+      </div>
+      <button type="button" class="btn-icon" data-close-modal="uploadTrackModal" aria-label="Close modal">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <form action="releases.html" method="post" id="uploadTrackForm" novalidate>
+      <input type="hidden" name="csrf_token" value="73dbe5120a43d4539ff28fefdc891ff7a7ce28fb9acd59e5ec8999068b471824">
+      <input type="hidden" name="action" value="create_release">
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="form-group full">
+            <label class="form-label" for="track_title">Track Title</label>
+            <input class="form-control" type="text" id="track_title" name="title" placeholder="e.g. Silver Tide" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="track_genre">Genre</label>
+            <select class="form-control" id="track_genre" name="genre" required>
+              <option value="Ambient Electronic">Ambient Electronic</option>
+              <option value="Cinematic Synth">Cinematic Synth</option>
+              <option value="Downtempo">Downtempo</option>
+              <option value="Film Score">Film Score</option>
+              <option value="Electronic">Electronic</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="track_type">Release Type</label>
+            <select class="form-control" id="track_type" name="release_type">
+              <option value="Single">Single</option>
+              <option value="EP">EP</option>
+              <option value="Album">Album</option>
+              <option value="Soundtrack">Soundtrack</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="track_date">Release Date</label>
+            <input class="form-control" type="date" id="track_date" name="release_date" value="2027-01-08" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="track_status">Status</label>
+            <select class="form-control" id="track_status" name="status">
+              <option value="Draft">Draft</option>
+              <option value="Scheduled">Scheduled</option>
+              <option value="Published">Published</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="track_duration">Duration</label>
+            <input class="form-control" type="text" id="track_duration" name="duration" value="03:45" placeholder="MM:SS">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="track_artwork">Cover Art Preset</label>
+            <select class="form-control" id="track_artwork" name="artwork_url">
+              <option value="assets/images/albums/midnight-tide.png">Midnight Tide</option>
+              <option value="assets/images/albums/lunar-echoes.png">Lunar Echoes</option>
+              <option value="assets/images/albums/blue-horizon.png">Blue Horizon</option>
+              <option value="assets/images/albums/deep-current.png">Deep Current</option>
+              <option value="assets/images/albums/cobalt-skyline.png">Cobalt Skyline</option>
+              <option value="assets/images/albums/still-water-signal.png">Still Water Signal</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label class="form-label" for="track_description">Release Notes</label>
+            <textarea class="form-control" id="track_description" name="description" placeholder="Short description, credits, or mood notes..."></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="uploadTrackModal">Cancel</button>
+        <button type="submit" class="btn btn-primary">
+          <i data-lucide="upload"></i>
+          <span>Save Release</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/interactions.js"></script>
+</body>
+</html>
