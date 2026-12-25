@@ -25,16 +25,14 @@
     <h1 class="page-title" style="font-size:1.35rem;">Welcome back</h1>
     <p class="text-secondary text-sm mt-1 mb-6">Sign in to manage releases, analytics, and royalties.</p>
 
-    
-    <form method="post" action="login.html" novalidate>
-      <input type="hidden" name="csrf_token" value="93ddf83229b4d0ea52415e3123c4ee93d3ae1b4c8f576e41d867233605f60d82">
+    <form id="loginForm" novalidate>
       <div class="form-group mb-4">
         <label class="form-label" for="email">Email address</label>
         <input class="form-control" type="email" id="email" name="email" placeholder="aura@themoondeves.com" value="aura@themoondeves.com" required>
       </div>
       <div class="form-group mb-4">
         <label class="form-label" for="password">Password</label>
-        <input class="form-control" type="password" id="password" name="password" placeholder="Enter password" required>
+        <input class="form-control" type="password" id="password" name="password" placeholder="Enter password" value="demo1234" required>
       </div>
       <button type="submit" class="btn btn-primary" style="width:100%;">
         <i data-lucide="log-in"></i>
@@ -42,22 +40,25 @@
       </button>
     </form>
 
-          <form method="post" action="login.html" class="mt-2">
-        <input type="hidden" name="csrf_token" value="93ddf83229b4d0ea52415e3123c4ee93d3ae1b4c8f576e41d867233605f60d82">
-        <input type="hidden" name="action" value="demo">
-        <button type="submit" class="btn btn-secondary" style="width:100%;">
-          <i data-lucide="sparkles"></i>
-          <span>Continue with Demo Account</span>
-        </button>
-      </form>
-      <div class="demo-credentials-box">
-        <div class="font-semibold text-primary">Live Preview Credentials</div>
-        <div class="mt-1">Email: <code style="color:var(--blue-secondary);">aura@themoondeves.com</code></div>
-        <div>Password: <code style="color:var(--blue-secondary);">demo1234</code></div>
-      </div>
-      </div>
+    <a href="dashboard.html" class="btn btn-secondary mt-2" style="width:100%;" id="demoLoginBtn">
+      <i data-lucide="sparkles"></i>
+      <span>Login with Demo Credentials</span>
+    </a>
+
+    <div class="demo-credentials-box">
+      <div class="font-semibold text-primary">Demo Credentials</div>
+      <div class="mt-1">Email: <code style="color:var(--blue-secondary);">aura@themoondeves.com</code></div>
+      <div>Password: <code style="color:var(--blue-secondary);">demo1234</code></div>
+    </div>
+  </div>
 
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <script>lucide.createIcons();</script>
+  <script>
+    lucide.createIcons();
+    document.getElementById('loginForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      window.location.href = 'dashboard.html';
+    });
+  </script>
 </body>
 </html>
